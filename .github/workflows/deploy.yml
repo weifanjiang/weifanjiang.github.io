@@ -11,7 +11,9 @@ permissions:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # Pinned: ruby/setup-ruby has no Ruby 3.0.2 build for ubuntu-26.04 (the new
+    # ubuntu-latest, Dec 2026); 24.04 is the image the last working deploys used.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

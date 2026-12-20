@@ -49,6 +49,11 @@ CDN caches for 10 minutes, so hard-refresh (Cmd+Shift+R) if you still see the ol
 
 ## Known issues and gotchas
 
+- **The runner is pinned to `ubuntu-24.04`.** In December 2026 `ubuntu-latest` became
+  ubuntu-26.04, where `ruby/setup-ruby` only provides the newest 3.0 patch (3.0.7), so the
+  `ruby-version: '3.0.2'` step failed with "Unavailable version 3.0.2". Moving to 26.04
+  would also mean a newer compiler for gems with native extensions; keep 24.04 until
+  Ruby and the gems are upgraded together.
 - **Do not add `bundler-cache: true` to the deploy workflow.** It installs gems into
   `vendor/bundle`, where Ruby 3.0's built-in `uri` default gem wins activation over the
   version `Gemfile.lock` pins, and the build dies with
