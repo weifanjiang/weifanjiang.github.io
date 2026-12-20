@@ -4,19 +4,20 @@
 
 // Typography
 
-// Replaces MDB's default of Roboto at weight 300.
+// Replaces MDB's default of Roboto at weight 300. Newsreader has optical
+// sizes (opsz 6..72): the browser picks the design for each text size.
 body {
-  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
   font-weight: 400;
   font-size: 18px;
-  line-height: 1.6;
+  line-height: 1.5; // 1.5 suits Newsreader's short lowercase; 1.6 read sparse
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
 }
 
-// MDB sets strong to 500, which Source Serif 4 (loaded at 400/600/700) draws as 400.
+// MDB sets strong to 500, which is not loaded (fonts load at 400/600/700), so it would draw as 400.
 b, strong {
   font-weight: 600;
 }
@@ -663,7 +664,7 @@ footer.sticky-bottom {
     margin-top: 0;
 
     li {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
       .preview {
         width: 100%;
         min-width: 80px;
@@ -766,7 +767,7 @@ footer.sticky-bottom {
       }
       // Plain text links (PDF  Code  Poster) in place of MDB's boxed uppercase buttons.
       .links {
-        margin-top: 2px;
+        margin-top: 0;
         a.btn {
           color: var(--global-theme-color);
           border: none;
@@ -775,7 +776,7 @@ footer.sticky-bottom {
           margin: 0 18px 0 0;
           font-size: 15px;
           font-weight: 400;
-          line-height: 1.6;
+          line-height: 1.5;
           text-transform: none;
           letter-spacing: normal;
           &:hover {
