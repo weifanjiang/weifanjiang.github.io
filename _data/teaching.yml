@@ -1,6 +1,12 @@
 - title: Harvard University
   type: time_table
   contents:
+    - title: "[CS 243] Advanced Computer Networks"
+      institution: Graduate Teaching Fellow
+      year: Fall 2026
+    - title: "[CS 243] Advanced Computer Networks"
+      institution: Graduate Teaching Fellow
+      year: Fall 2023
     - title: "[APMTH 205] Advanced Scientific Computing: Numerical Methods"
       institution: Graduate Teaching Fellow
       year: Fall 2022

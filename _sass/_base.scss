@@ -4,6 +4,23 @@
 
 // Typography
 
+// Replaces MDB's default of Roboto at weight 300.
+body {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+}
+
+// MDB sets strong to 500, which Source Serif 4 (loaded at 400/600/700) draws as 400.
+b, strong {
+  font-weight: 600;
+}
+
 p, h1, h2, h3, h4, h5, h6, em, div, li, span, strong {
   color: var(--global-text-color);
 }
@@ -88,6 +105,152 @@ blockquote {
 
 .citation, .citation-number {
   color: var(--global-theme-color);
+}
+
+// Single-page homepage: menu items scroll to these sections. The offset keeps
+// each section below the fixed navbar; scrollspy (data-spy on <body>) marks
+// the current section's menu link as .active.
+body {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+#about,
+#publications,
+#teaching,
+#service {
+  scroll-margin-top: 80px;
+}
+.navbar .navbar-nav .nav-item .nav-link.active {
+  color: var(--global-theme-color);
+}
+
+.teaching-section {
+  margin-top: 2.5rem;
+  h2 {
+    margin-bottom: 1rem;
+  }
+  .teaching-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .teaching-item {
+    margin-bottom: 1rem;
+  }
+  .course-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+  .course {
+    font-weight: 400;
+  }
+  .course-code {
+    font-weight: 600;
+  }
+  .term {
+    font-size: 16px;
+    color: var(--global-text-color-muted);
+    white-space: nowrap;
+  }
+  .role {
+    font-size: 16px;
+    color: var(--global-text-color-secondary);
+  }
+}
+
+.service-section {
+  margin-top: 2.5rem;
+  h2 {
+    margin-bottom: 1rem;
+  }
+  // Role | venues grid; one column on phones.
+  .service-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 2rem;
+    row-gap: 0.35rem;
+    margin: 0;
+    dt {
+      font-weight: 600;
+    }
+    dd {
+      margin: 0;
+    }
+    .sep {
+      color: var(--global-text-color-light);
+    }
+  }
+  @media (max-width: 575.98px) {
+    .service-list {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+      dd {
+        margin-bottom: 0.6rem;
+      }
+    }
+  }
+}
+
+// Homepage header: name, role, contact line and text links on the left,
+// a 168px photo on the right; the bio runs full width below. On narrow
+// screens the photo wraps under the text.
+.about-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem 2.5rem;
+  margin-bottom: 2rem;
+  .about-intro {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+  .post-title {
+    margin-bottom: 0.5rem;
+  }
+  .tagline,
+  .desc {
+    margin: 0;
+    color: var(--global-text-color-muted);
+  }
+  .desc {
+    font-size: 16px;
+    margin-top: 0.2rem;
+  }
+  .header-links {
+    margin: 0.9rem 0 0;
+    font-size: 16px;
+    a {
+      white-space: nowrap;
+    }
+    .sep {
+      color: var(--global-text-color-light);
+      margin: 0 0.4rem;
+    }
+  }
+  .about-photo {
+    flex: 0 0 168px;
+    width: 168px;
+    figure {
+      margin: 0;
+    }
+    img {
+      width: 168px;
+      height: auto;
+    }
+  }
+}
+// Below Bootstrap's md breakpoint the photo wraps onto its own line; center it there.
+@media (max-width: 767.98px) {
+  .about-header .about-photo {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 // Profile
@@ -500,7 +663,7 @@ footer.sticky-bottom {
     margin-top: 0;
 
     li {
-      margin-bottom: 1rem;
+      margin-bottom: 1.5rem;
       .preview {
         width: 100%;
         min-width: 80px;
@@ -527,20 +690,35 @@ footer.sticky-bottom {
         }
       }
       .title {
-        font-weight: bolder;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.4;
       }
       // Venue is italic per bibliographic convention. Deliberately NOT
       // --global-theme-color: that is the link color, so a colored venue
       // reads as clickable. Year matches the venue so the line is uniform.
       .periodical {
-        font-size: 0.95rem;
-        color: var(--global-text-color);
+        font-size: 16px;
+        color: var(--global-text-color-muted);
         em {
           font-style: italic;
           color: inherit;
         }
       }
       .author {
+        font-size: 16px;
+        margin-top: 3px;
+        color: var(--global-text-color-secondary);
+        // Keep each person's name on one line (no break between first and last
+        // name or at a hyphen). color: inherit undoes the global span color rule.
+        > em,
+        > a,
+        .author-name {
+          white-space: nowrap;
+        }
+        .author-name {
+          color: inherit;
+        }
         a {
           border-bottom: 1px dashed var(--global-theme-color);
           &:hover {
@@ -549,8 +727,9 @@ footer.sticky-bottom {
           }
         }
         > em {
-          border-bottom: 1px solid;
           font-style: normal;
+          font-weight: 600;
+          color: var(--global-text-color);
         }
         > span.more-authors {
           color: var(--global-text-color-light);
@@ -562,17 +741,46 @@ footer.sticky-bottom {
           }
         }
       }
-      .links {
-        a.btn {
+      // Venue column (short venue name + year, see _data/venue_tags.yml). Narrow
+      // screens: a small line above the title. Wide screens: see the media query
+      // below, which moves it into the left margin level with the title.
+      .venue-col {
+        font-size: 15px;
+        line-height: 1.4;
+        margin-bottom: 2px;
+        .venue-name {
           color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
+        }
+        .venue-year {
+          color: var(--global-text-color-muted);
+        }
+      }
+      // Award line under the venue (see _data/paper_awards.yml).
+      .paper-award {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--global-theme-color);
+        i {
+          margin-right: 6px;
+        }
+      }
+      // Plain text links (PDF  Code  Poster) in place of MDB's boxed uppercase buttons.
+      .links {
+        margin-top: 2px;
+        a.btn {
+          color: var(--global-theme-color);
+          border: none;
+          box-shadow: none;
+          padding: 0;
+          margin: 0 18px 0 0;
+          font-size: 15px;
+          font-weight: 400;
+          line-height: 1.6;
+          text-transform: none;
+          letter-spacing: normal;
           &:hover {
             color: var(--global-theme-color);
-            border-color: var(--global-theme-color);
+            text-decoration: underline;
           }
         }
       }
@@ -604,12 +812,6 @@ footer.sticky-bottom {
         -ms-transition: 0.15s ease;
         -o-transition: 0.15s ease;
         transition: all 0.15s ease;
-      }
-      div.abstract.hidden {
-        border: dashed 1px var(--global-bg-color);
-      }
-      div.abstract.hidden.open {
-        border-color: var(--global-text-color);
       }
     }
   }
@@ -731,3 +933,30 @@ progress {
      display: block;
      height: inherit;
  }
+
+// Publications venue column inside the content column, from Bootstrap's md
+// breakpoint up: the paper's text is indented by the column width plus a gap,
+// and the venue name and year sit in that space, level with the title. The
+// paper's Bootstrap column (position: relative, 15px padding) is the
+// positioning parent. Below md the venue stays a line above the title.
+// 96px fits the longest single word ("Findings", "Security", "N2Women");
+// two-word names ("EMNLP Findings", "USENIX Security") wrap onto two lines.
+$venue-col-width: 96px;
+$venue-col-gap: 24px;
+@media (min-width: 768px) {
+  .publications ol.bibliography li .paper-entry {
+    padding-left: calc(15px + #{$venue-col-width} + #{$venue-col-gap});
+  }
+  .publications ol.bibliography li .venue-col {
+    position: absolute;
+    left: 15px;
+    width: $venue-col-width;
+    font-size: 16px;
+    padding-top: 2px;
+    margin: 0;
+    .venue-name,
+    .venue-year {
+      display: block;
+    }
+  }
+}

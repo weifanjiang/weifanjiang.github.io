@@ -1,0 +1,13 @@
+{%- comment -%}
+  Service section for the single-page homepage, built from _data/service.yml.
+  Two columns on wide screens (role | venues), stacked on phones.
+{%- endcomment -%}
+<div id="service" class="service-section">
+  <h2>Service</h2>
+  <dl class="service-list">
+  {%- for s in site.data.service %}
+    <dt>{{ s.role }}</dt>
+    <dd>{{ s.venues | join: '<span class="sep" aria-hidden="true"> · </span>' }}</dd>
+  {%- endfor %}
+  </dl>
+</div>

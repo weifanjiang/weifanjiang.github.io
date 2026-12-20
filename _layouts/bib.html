@@ -13,10 +13,23 @@
         {%- endif -%}
 
         <!-- Entry bib key -->
-        <div id="{{entry.key}}" class="col-sm-{% if entry.preview %}8{% else %}12{% endif %}">
+        <div id="{{entry.key}}" class="paper-entry col-sm-{% if entry.preview %}8{% else %}12{% endif %}">
         {% if entry.type == "thesis" -%}
           {{reference}}
         {%- else %}
+          {%- comment -%}
+            Short venue name for the venue column: _data/venue_tags.yml[entry.key] if set,
+            else the abbr field before its apostrophe ("NSDI'27" -> "NSDI").
+          {%- endcomment -%}
+          {%- assign venue_short = site.data.venue_tags[entry.key] -%}
+          {%- if venue_short == nil and entry.abbr -%}
+            {%- comment -%} jekyll-scholar turns ' into ’, so split on both {%- endcomment -%}
+            {%- assign venue_short = entry.abbr | split: "'" | first | split: "’" | first -%}
+          {%- endif -%}
+          {%- if venue_short %}
+          <!-- Venue column: in the left margin on wide screens, a line above the title otherwise -->
+          <div class="venue-col"><span class="venue-name">{{ venue_short }}</span> <span class="venue-year">{{ entry.year }}</span></div>
+          {%- endif %}
           <!-- Title -->
           <div class="title">{{entry.title}}</div>
           <!-- Author -->
@@ -47,7 +60,8 @@
             {%- endif -%}
             
             {%- if forloop.length > 1 -%}
-              {%- if forloop.first == false -%},&nbsp;{%- endif -%}
+              {%- comment -%} a normal space (not &nbsp;) so lines can wrap between names; names themselves do not break {%- endcomment -%}
+              {%- if forloop.first == false -%},{{ " " }}{%- endif -%}
               {%- if forloop.last and author_array_limit == author_array_size -%}and&nbsp;{%- endif -%}
             {%- endif -%}
             {%- if author_is_self -%}
@@ -56,7 +70,7 @@
               {%- if coauthor_url -%}
                 <a href="{{coauthor_url}}">{{author.first}} {{author.last}}</a>
               {%- else -%}
-                {{author.first}} {{author.last}}
+                <span class="author-name">{{author.first}} {{author.last}}</span>
               {%- endif -%}
             {%- endif -%}
           {%- endfor -%}
@@ -97,8 +111,19 @@
 
           <!-- Journal/Book title and date -->
           {% assign proceedings = "inproceedings, incollection" | split: ','%}
+          {%- comment -%}
+            Venue line: the full venue name in italics. When the venue column shows the short
+            name and year, the full name drops its trailing "(ACRONYM)", a leading
+            "arXiv preprint ", and the year.
+          {%- endcomment -%}
+          {%- assign entryyear = "" -%}
           {% if entry.venue -%}
-            {%- capture entrytype -%}<em>{{entry.venue}}</em>{%- endcapture -%}
+            {%- if venue_short -%}
+              {%- assign venue_full = entry.venue | split: " (" | first | remove_first: "arXiv preprint " -%}
+              {%- capture entrytype -%}<em>{{ venue_full }}</em>{%- endcapture -%}
+            {%- else -%}
+              {%- capture entrytype -%}<em>{{entry.venue}}</em>{%- endcapture -%}
+            {%- endif -%}
           {%- elsif entry.type == "article" -%}
             {%- capture entrytype -%}<em>{{entry.journal}}</em>{%- endcapture -%}
           {%- elsif proceedings contains entry.type -%}
@@ -110,7 +135,9 @@
             {%- capture entrymonth -%}{{ " " }}{{ entry.month | capitalize }}{%- endcapture -%}
           {%- endif -%}
           {%- if entry.year -%}
-            {%- if entry.venue -%}
+            {%- if entry.venue and venue_short -%}
+              {%- comment -%} year is shown in the venue column {%- endcomment -%}
+            {%- elsif entry.venue -%}
               {%- capture entryyear -%}, {{entry.year}}{%- endcapture -%}
             {%- else -%}
               {%- capture entryyear -%}{{ " " }}{{entry.year}}{%- endcapture -%}
@@ -121,12 +148,17 @@
             {{ periodical | strip }}
           </div>
         {%- endif %}
+
+          <!-- Award line: from the entry's award field, else _data/paper_awards.yml -->
+          {%- assign paper_award = site.data.paper_awards[entry.key] -%}
+          {%- if entry.award -%}{%- assign paper_award = entry.award -%}{%- endif -%}
+          {%- if paper_award %}
+          <div class="paper-award"><i class="fas fa-award" aria-hidden="true"></i>{{ paper_award }}</div>
+          {%- endif %}
         
           <!-- Links/Buttons -->
           <div class="links">
-          {%- if entry.abstract %}
-            <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
-          {%- endif %}
+          {%- comment -%} Abstracts are not shown on the site; the abstract fields stay in papers.bib. {%- endcomment -%}
           {%- if entry.arxiv %}
             <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
           {%- endif %}
@@ -183,13 +215,6 @@
             <a href="{{ entry.talk }}" class="btn btn-sm z-depth-0" role="button">Talk</a>
           {%- endif %}
           </div>
-
-          {% if entry.abstract -%}
-          <!-- Hidden abstract block -->
-          <div class="abstract hidden">
-            <p>{{ entry.abstract }}</p>
-          </div>
-          {%- endif -%}
 
           {% if entry.bibtex_show -%}
           <!-- Hidden bibtex block -->

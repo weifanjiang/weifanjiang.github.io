@@ -23,6 +23,12 @@ $pink-color:          #f92080 !default;
 $pink-color-light:    #ffdddd !default;
 $yellow-color:        #efcc00 !default;
 
+$crimson-color:       #A51C30 !default;  // link and accent color: Harvard crimson (7.5:1 on white)
+$crimson-color-light: #c47a7f !default;  // dark-mode link color, muted red (5.2:1 on the dark background)
+$ink-color:           #1b1b1b !default;  // body text
+$ink-color-secondary: #3a3a3a !default;  // publication authors
+$ink-color-muted:     #5c5c5c !default;  // publication venues
+
 $grey-color:          #828282 !default;
 $grey-color-light:    lighten($grey-color, 40%);
 $grey-color-dark:     #1C1C1D;

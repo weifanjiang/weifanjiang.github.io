@@ -15,6 +15,16 @@ code = {https://github.com/weifanjiang/H-Spec},
 huggingface = {https://huggingface.co/collections/weifanjiang/h-spec}
 }
 
+@inproceedings{lin2027curated,
+abbr = {NSDI'27},
+venue = {USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
+selected = {true},
+author = {Lin, Samuel and Peters, Sam and Baruah, Lopa and Zhao, Tao and Wang, Zhaodong and Jiang, Weifan and Wu, Carole-Jean and Zhou, Jiawei and Yu, Minlan and Zhang, Ying},
+title = {From Retrieval to Curated Context: Two Eras of AI Agents for Authoring a Hyperscale Network’s Models},
+year = {2027},
+month = may
+}
+
 @inproceedings{jiang2026svrmad,
 abbr = {EMNLP'26},
 venue = {Findings of the Conference on Empirical Methods in Natural Language Processing (EMNLP)},
@@ -40,6 +50,7 @@ pages = {63345--63368},
 url = {https://proceedings.iclr.cc/paper_files/paper/2025/file/9eb8b5ccb0de594a16548f7c058fdadf-Paper-Conference.pdf},
 abstract = {Efficient scheduling is crucial for interactive Large Language Model (LLM) applications, where low request completion time directly impacts user engagement. Size-based scheduling algorithms like Shortest Remaining Process Time (SRPT) aim to reduce average request completion time by leveraging known or estimated request sizes and allowing preemption by incoming jobs with shorter service times. However, two main challenges arise when applying size-based scheduling to LLM systems. First, accurately predicting output lengths from prompts is challenging and often resource-intensive, making it impractical for many systems. As a result, the state-of-the-art LLM systems default to first-come, first-served scheduling, which can lead to head-of-line blocking and reduced system efficiency. Second, preemption introduces extra memory overhead to LLM systems as they must maintain intermediate states for unfinished (preempted) requests. In this paper, we propose TRAIL, a method to obtain output predictions from the target LLM itself. After generating each output token, we recycle the embedding of its internal structure as input for a lightweight classifier that predicts the remaining length for each running request. Using these predictions, we propose a prediction-based SRPT variant with limited preemption designed to account for memory overhead in LLM systems. This variant allows preemption early in request execution when memory consumption is low but restricts preemption as requests approach completion to optimize resource utilization. On the theoretical side, we derive a closed-form formula for this SRPT variant in an M/G/1 queue model, which demonstrates its potential value. In our system, we implement this preemption policy alongside our embedding-based prediction method. Our refined predictions from layer embeddings achieve 2.66x lower mean absolute error compared to BERT predictions from sequence prompts. TRAIL achieves 1.66x to 2.01x lower mean latency on the Alpaca dataset and 1.76x to 24.07x lower mean time to the first token compared to the state-of-the-art serving system.},
 pdf = {papers/shahout2025trail.pdf},
+code = {https://github.com/harvard-cns/TRAIL-llm-scheduling},
 poster = {papers/shahout2025trail_poster.pdf}
 }
 
@@ -102,7 +113,8 @@ url = {https://www.usenix.org/conference/usenixsecurity21/presentation/chen-yizh
 publisher = {USENIX Association},
 month = aug,
 abstract = {There are various costs for attackers to manipulate the features of security classifiers. The costs are asymmetric across features and to the directions of changes, which cannot be precisely captured by existing cost models based on Lp-norm robustness. In this paper, we utilize such domain knowledge to increase the attack cost of evading classifiers, specifically, tree ensemble models that are widely used by security tasks. We propose a new cost modeling method to capture the feature manipulation cost as constraint, and then we integrate the cost-driven constraint into the node construction process to train robust tree ensembles. During the training process, we use the constraint to find data points that are likely to be perturbed given the feature manipulation cost, and we use a new robust training algorithm to optimize the quality of the trees. Our cost-aware training method can be applied to different types of tree ensembles, including gradient boosted decision trees and random forest models. Using Twitter spam detection as the case study, our evaluation results show that we can increase the attack cost by 10.6⇥ compared to the baseline. Moreover, our robust training method using cost-driven constraint can achieve higher accuracy, lower false positive rate, and stronger cost-aware robustness than the state-of-theart training method using L•-norm cost model. Our code is available at https://github.com/surrealyz/growtrees.},
-pdf = {papers/chen2021trees.pdf}
+pdf = {papers/chen2021trees.pdf},
+code = {https://github.com/surrealyz/growtrees}
 }
 
 @inproceedings{10.1145/3419394.3423613,

@@ -43,8 +43,9 @@ CDN caches for 10 minutes, so hard-refresh (Cmd+Shift+R) if you still see the ol
    `International Conference on Learning Representations`) — that is what renders, not the
    `booktitle`.
 2. Put the PDF in `assets/pdf/papers/` and reference it as `pdf = {papers/<file>.pdf}`.
-3. **Add the year to `years:` in `_pages/publications.md`.** That list is explicit; a year
-   missing from it silently omits the paper from the publications page.
+3. **Put the entry at the top of `papers.bib`.** Both the homepage and the publications
+   page list papers in file order (no `sort_by` is set), and the publications page is one
+   list with no year headings.
 
 ## Known issues and gotchas
 

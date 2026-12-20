@@ -1,0 +1,12 @@
+# Top menu (read by _includes/header.html).
+# "section": scrolls to the homepage section with that id (on other pages it links to /#id).
+# "url": opens that page or file.
+# The CV is linked from the homepage header (Email · Google Scholar · ... · CV), not from this menu.
+- title: About
+  section: about
+- title: Publications
+  section: publications
+- title: Teaching
+  section: teaching
+- title: Service
+  section: service

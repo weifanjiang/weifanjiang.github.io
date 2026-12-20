@@ -1,0 +1,12 @@
+{%- comment -%}
+  Text contact links for the homepage header (Email · Google Scholar · GitHub · LinkedIn · CV).
+  Built from the same _config.yml fields as social.html; the CV link uses page.cv_pdf.
+{%- endcomment -%}
+{%- capture sep %}<span class="sep" aria-hidden="true">·</span>{% endcapture -%}
+<p class="header-links">
+  {%- if site.email -%}<a href="mailto:{{ site.email | encode_email }}">Email</a>{%- endif -%}
+  {%- if site.scholar_userid -%}{{ sep }}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>{%- endif -%}
+  {%- if site.github_username -%}{{ sep }}<a href="https://github.com/{{ site.github_username }}">GitHub</a>{%- endif -%}
+  {%- if site.linkedin_username -%}{{ sep }}<a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>{%- endif -%}
+  {%- if page.cv_pdf -%}{{ sep }}<a href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}">CV</a>{%- endif -%}
+</p>

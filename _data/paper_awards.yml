@@ -1,0 +1,4 @@
+# Awards shown under a paper's venue line (with an award icon), keyed by the
+# entry key in _bibliography/papers.bib. An `award = {...}` field in the .bib
+# entry, if present, takes precedence.
+he2020footprint: Runner-up for Best Poster Award

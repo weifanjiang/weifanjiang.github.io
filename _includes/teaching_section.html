@@ -1,0 +1,41 @@
+{%- comment -%}
+  Teaching section for the single-page homepage, built from _data/teaching.yml.
+  Entries with the same course and role at one school are merged into one row
+  with their terms joined (e.g. CSE 331, Spring 2018, Winter 2018).
+{%- endcomment -%}
+<div id="teaching" class="teaching-section">
+  <h2>Teaching</h2>
+  <ul class="teaching-list">
+  {%- for school in site.data.teaching -%}
+    {%- assign seen = "" -%}
+    {%- for c in school.contents -%}
+      {%- capture key -%}{{ c.title }}|{{ c.institution }};;{%- endcapture -%}
+      {%- if seen contains key -%}{%- continue -%}{%- endif -%}
+      {%- assign seen = seen | append: key -%}
+      {%- assign terms = "" -%}
+      {%- for d in school.contents -%}
+        {%- if d.title == c.title and d.institution == c.institution -%}
+          {%- if terms != "" -%}{%- assign terms = terms | append: ", " -%}{%- endif -%}
+          {%- assign terms = terms | append: d.year -%}
+        {%- endif -%}
+      {%- endfor %}
+      {%- comment -%} "[CSE 331] Software Design" is shown as "CSE 331: Software Design", code in bold. {%- endcomment -%}
+      {%- assign first_char = c.title | slice: 0 -%}
+      {%- if first_char == "[" and c.title contains "] " -%}
+        {%- assign course_code = c.title | split: "] " | first | remove_first: "[" -%}
+        {%- assign course_name = c.title | split: "] " | last -%}
+      {%- else -%}
+        {%- assign course_code = "" -%}
+        {%- assign course_name = c.title -%}
+      {%- endif %}
+    <li class="teaching-item">
+      <div class="course-row">
+        <span class="course">{% if course_code != "" %}<span class="course-code">{{ course_code }}</span>: {% endif %}{{ course_name }}</span>
+        <span class="term">{{ terms }}</span>
+      </div>
+      <div class="role">{{ c.institution }}, {{ school.title }}</div>
+    </li>
+    {%- endfor -%}
+  {%- endfor %}
+  </ul>
+</div>

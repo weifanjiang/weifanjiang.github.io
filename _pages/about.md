@@ -1,8 +1,10 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle: weifanjiang[at]g.harvard.edu | Office <a href="https://seas.harvard.edu/about-us/visit-us/allston/science-engineering-complex">SEC</a> 4.429
+tagline: Ph.D. Candidate in Computer Science, Harvard University
+subtitle: weifanjiang[at]g.harvard.edu · Office <a href="https://seas.harvard.edu/about-us/visit-us/allston/science-engineering-complex">SEC</a> 4.429
+cv_pdf: WeifanJiang_CV.pdf  # linked as "CV" in the header (file in assets/pdf/)
 
 profile:
   align: right
@@ -15,9 +17,11 @@ profile:
 
 news: false  # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true  # includes social icons at the bottom of the page
+teaching: true  # includes the teaching section (from _data/teaching.yml)
+service: true  # includes the service section (from _data/service.yml)
+social: false  # large icons at the bottom; off because the header has text links
 ---
 
-I am a final-year Ph.D. candidate in Computer Science at [Harvard Systems Group](https://systems.seas.harvard.edu/), advised by Prof. [Minlan Yu](http://minlanyu.seas.harvard.edu/). My research interest is in efficient LLM inference. I was an ML Systems research intern at [Red Hat AI](https://www.redhat.com/en/artificial-intelligence) during Summer 2026, working on [Speculators](https://github.com/vllm-project/speculators/), the speculative decoding framework in the vLLM ecosystem. I was a Student Researcher at [Technical Systems & Infrastructure, Google](https://techsysinfra.google/) from 2022-2023, working on ML-driven failure diagnosis.
+I am a final-year Ph.D. candidate in Computer Science at [Harvard Systems Group](https://systems.seas.harvard.edu/), advised by Prof. [Minlan Yu](http://minlanyu.seas.harvard.edu/). **My research focuses on systems for efficient LLM inference.** Topics I have worked on include speculative decoding, request scheduling, and the execution of multi-agent workflows. I have worked as an ML Systems research intern at [Red Hat AI](https://www.redhat.com/en/artificial-intelligence), and as a Student Researcher at [Technical Systems & Infrastructure, Google](https://techsysinfra.google/).
 
-Previously, I received M.S. in Computer Science from [Columbia University](https://www.columbia.edu/) in May 2021, working with Prof. [Suman Jana](https://www.cs.columbia.edu/~suman/) and Prof. [Ethan Katz-Bassett](http://www.columbia.edu/~ebk2141/). I received B.S. with double majors in Computer Science and ACMS (Applied and Computational Math Sciences, Discrete Math and Algorithms option) from [University of Washington, Seattle](https://www.washington.edu) in June 2019.
+I received M.S. in Computer Science from [Columbia University](https://www.columbia.edu/) in 2021, working with Prof. [Suman Jana](https://www.cs.columbia.edu/~suman/) and Prof. [Ethan Katz-Bassett](http://www.columbia.edu/~ebk2141/). I received B.S. with double majors in Computer Science and ACMS (Applied and Computational Math Sciences) from [University of Washington, Seattle](https://www.washington.edu) in 2019.

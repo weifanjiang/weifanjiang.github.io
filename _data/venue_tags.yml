@@ -1,0 +1,6 @@
+# Short venue name shown in the publications venue column (with the year), keyed by
+# the entry key in _bibliography/papers.bib. Only needed where the default
+# (the abbr field before its apostrophe, e.g. NSDI'27 -> "NSDI") would be wrong.
+# Quote numeric keys so they match as strings.
+jiang2026svrmad: EMNLP Findings
+"272268": USENIX Security

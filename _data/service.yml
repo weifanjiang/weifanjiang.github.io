@@ -1,0 +1,12 @@
+# Service section on the homepage (_includes/service_section.html).
+# One entry per role; list venues newest first.
+- role: Reviewer
+  venues:
+    - ICLR 2027
+    - IEEE/ACM Transactions on Networking
+- role: Artifact Evaluation Committee
+  venues:
+    - SIGCOMM 2022
+- role: External Reviewer
+  venues:
+    - NSDI 2022
